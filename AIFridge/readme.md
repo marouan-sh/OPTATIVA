@@ -96,15 +96,9 @@ service cloud.firestore {
 
 ## 🛡️ App Check
 
-La IA está protegida con **Firebase App Check** (modo **Aplicado**): Firebase solo acepta llamadas a la IA que llevan un token válido de esta app. La app usa el proveedor *debug* (`AIFridgeApp.kt`), pensado para emuladores y desarrollo.
+La IA está protegida con **Firebase App Check** (modo **Aplicado**): Firebase solo acepta llamadas a la IA que llevan un token válido de esta app.
 
-**Para probar la IA en otro ordenador** hay que registrar el token debug de ese emulador:
-
-1. Ejecutar la app y buscar en Logcat `DebugAppCheckProvider`. Sale una línea como:
-   `Enter this debug secret into the allow list in the Firebase Console for your project: 123a4567-...`
-2. Registrar ese código en la consola: *App Check → Apps → ⋮ → Administrar tokens de depuración*.
-
-Sin ese registro, login, registro y nevera funcionan con normalidad, pero la generación de recetas devuelve un error de App Check.
+La app usa el proveedor *debug* (`AIFridgeApp.kt`). En modo debug guarda en el dispositivo un **token fijo ya registrado** en la consola de Firebase, así que la IA funciona en cualquier emulador sin tener que registrar nada.
 
 ---
 
@@ -122,7 +116,7 @@ Sin ese registro, login, registro y nevera funcionan con normalidad, pero la gen
    - **Authentication** → proveedor *Email/Password*
    - **Firestore Database** (y pega las reglas de arriba)
    - **AI Logic** → *Gemini Developer API*
-   - **App Check** → registrar el token debug del emulador (ver abajo)
+   - **App Check** → registrar el token debug que usa `AIFridgeApp.kt` (ver abajo)
 5. Abre el proyecto en Android Studio, sincroniza Gradle y ejecuta.
 
 > ⚠️ El archivo `google-services.json` no está en el repositorio por seguridad.
