@@ -10,7 +10,7 @@ import java.util.Date
  * - Son "var" porque Firestore rellena los campos DESPUÉS de crear el objeto
  *   (con "val" no podría y llegarían vacíos).
  */
-data class item_Ingredient(
+data class ItemIngredient(
     @DocumentId var id: String = "",
     var name: String = "",
     var quantity: Int = 0,

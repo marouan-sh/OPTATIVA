@@ -13,14 +13,14 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.AIFridge">
         <activity
-            android:name=".Recipe_Activity"
+            android:name=".ui.RecipeActivity"
             android:exported="false"
             android:label="Suggest a Recipe" />
         <activity
-            android:name=".fridge_Activity"
+            android:name=".ui.FridgeActivity"
             android:exported="false" />
         <activity
-            android:name=".login_Activity"
+            android:name=".ui.LoginActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -29,7 +29,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".register_Activity"
+            android:name=".ui.RegisterActivity"
             android:exported="false" />
     </application>
 

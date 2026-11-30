@@ -1,4 +1,4 @@
-package cat.institutmarianao.aifridge
+package cat.institutmarianao.aifridge.ui
 
 import android.view.LayoutInflater
 import android.view.View
@@ -7,7 +7,7 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import cat.institutmarianao.aifridge.data.DateUtils
-import cat.institutmarianao.aifridge.data.item_Ingredient
+import cat.institutmarianao.aifridge.data.ItemIngredient
 import cat.institutmarianao.aifridge.databinding.ItemIngredientBinding
 
 /**
@@ -20,15 +20,15 @@ import cat.institutmarianao.aifridge.databinding.ItemIngredientBinding
  * @param onDeleteClick qué hacer al pulsar la papelera (pedir confirmación)
  */
 class IngredientAdapter(
-    private val onItemClick: (item_Ingredient) -> Unit,
-    private val onDeleteClick: (item_Ingredient) -> Unit
-) : ListAdapter<item_Ingredient, IngredientAdapter.IngredientViewHolder>(IngredientDiffCallback) {
+    private val onItemClick: (ItemIngredient) -> Unit,
+    private val onDeleteClick: (ItemIngredient) -> Unit
+) : ListAdapter<ItemIngredient, IngredientAdapter.IngredientViewHolder>(IngredientDiffCallback) {
 
     inner class IngredientViewHolder(
         private val binding: ItemIngredientBinding
     ) : RecyclerView.ViewHolder(binding.root) {
 
-        fun bind(ingredient: item_Ingredient) {
+        fun bind(ingredient: ItemIngredient) {
             binding.itemNameTextView.text = ingredient.name
 
             // "12 units", o solo "12" si no tiene unidad
@@ -58,11 +58,11 @@ class IngredientAdapter(
     }
 
     /** Le dice al ListAdapter cómo comparar dos ingredientes. */
-    private object IngredientDiffCallback : DiffUtil.ItemCallback<item_Ingredient>() {
-        override fun areItemsTheSame(oldItem: item_Ingredient, newItem: item_Ingredient) =
+    private object IngredientDiffCallback : DiffUtil.ItemCallback<ItemIngredient>() {
+        override fun areItemsTheSame(oldItem: ItemIngredient, newItem: ItemIngredient) =
             oldItem.id == newItem.id
 
-        override fun areContentsTheSame(oldItem: item_Ingredient, newItem: item_Ingredient) =
+        override fun areContentsTheSame(oldItem: ItemIngredient, newItem: ItemIngredient) =
             oldItem == newItem
     }
 }

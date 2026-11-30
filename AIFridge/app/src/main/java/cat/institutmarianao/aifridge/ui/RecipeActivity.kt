@@ -1,9 +1,10 @@
-package cat.institutmarianao.aifridge
+package cat.institutmarianao.aifridge.ui
 
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import androidx.appcompat.app.AppCompatActivity
+import cat.institutmarianao.aifridge.R
 import cat.institutmarianao.aifridge.data.AuthRepository
 import cat.institutmarianao.aifridge.databinding.ActivityRecipeBinding
 import io.noties.markwon.Markwon
@@ -12,7 +13,7 @@ import io.noties.markwon.Markwon
  * Muestra la receta generada por la IA de Firebase.
  * Recibe el texto en Markdown con el extra EXTRA_RECIPE y lo pinta con Markwon.
  */
-class Recipe_Activity : AppCompatActivity() {
+class RecipeActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityRecipeBinding
     private val authRepository = AuthRepository()

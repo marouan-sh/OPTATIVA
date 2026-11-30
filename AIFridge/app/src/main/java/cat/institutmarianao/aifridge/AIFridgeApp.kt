@@ -53,6 +53,6 @@ class AIFridgeApp : Application() {
 
         // App Check debug token registered in Firebase Console
         // (App Check → Apps → ⋮ → Administrar tokens de depuración)
-        private const val APP_CHECK_DEBUG_TOKEN = "a09bc013-c8b2-45bc-871e-2069a4886ad0"
+        private const val APP_CHECK_DEBUG_TOKEN = "45F8CD7A-70B2-4A52-A07E-AFD98924264D"
     }
 }

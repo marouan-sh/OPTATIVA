@@ -20,7 +20,7 @@ class IngredientRepository(userId: String) {
      * Escucha los ingredientes en tiempo real: onChange se llama al empezar y cada vez que
      * algo cambia en Firestore. Devuelve el listener para poder pararlo (en onStop).
      */
-    fun listenIngredients(onChange: (Result<List<item_Ingredient>>) -> Unit): ListenerRegistration =
+    fun listenIngredients(onChange: (Result<List<ItemIngredient>>) -> Unit): ListenerRegistration =
         ingredientsCollection
             .orderBy("addedAt", Query.Direction.ASCENDING)
             .addSnapshotListener { snapshot, error ->
@@ -29,11 +29,11 @@ class IngredientRepository(userId: String) {
                     onChange(Result.failure(error))
                     return@addSnapshotListener
                 }
-                val ingredients = snapshot?.toObjects(item_Ingredient::class.java) ?: emptyList()
+                val ingredients = snapshot?.toObjects(ItemIngredient::class.java) ?: emptyList()
                 onChange(Result.success(ingredients))
             }
 
-    fun addIngredient(ingredient: item_Ingredient, onResult: (Result<Unit>) -> Unit) {
+    fun addIngredient(ingredient: ItemIngredient, onResult: (Result<Unit>) -> Unit) {
         ingredientsCollection.add(ingredient)
             .addOnSuccessListener { onResult(Result.success(Unit)) }
             .addOnFailureListener { exception ->
@@ -43,7 +43,7 @@ class IngredientRepository(userId: String) {
     }
 
     /** Actualiza los campos editables. addedAt no se toca: sigue siendo la fecha original. */
-    fun updateIngredient(ingredient: item_Ingredient, onResult: (Result<Unit>) -> Unit) {
+    fun updateIngredient(ingredient: ItemIngredient, onResult: (Result<Unit>) -> Unit) {
         val changes = mapOf(
             "name" to ingredient.name,
             "quantity" to ingredient.quantity,

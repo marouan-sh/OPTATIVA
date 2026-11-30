@@ -1,4 +1,4 @@
-package cat.institutmarianao.aifridge
+package cat.institutmarianao.aifridge.ui
 
 import android.content.Intent
 import android.os.Bundle
@@ -10,12 +10,13 @@ import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
+import cat.institutmarianao.aifridge.R
 import cat.institutmarianao.aifridge.data.AuthRepository
 import cat.institutmarianao.aifridge.data.DateUtils
 import cat.institutmarianao.aifridge.data.FormValidator
 import cat.institutmarianao.aifridge.data.IngredientRepository
 import cat.institutmarianao.aifridge.data.RecipeRepository
-import cat.institutmarianao.aifridge.data.item_Ingredient
+import cat.institutmarianao.aifridge.data.ItemIngredient
 import cat.institutmarianao.aifridge.databinding.ActivityFridgeBinding
 import com.google.android.material.datepicker.MaterialDatePicker
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -23,7 +24,7 @@ import com.google.firebase.firestore.ListenerRegistration
 import kotlinx.coroutines.launch
 import java.util.Date
 
-class fridge_Activity : AppCompatActivity() {
+class FridgeActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityFridgeBinding
     private val authRepository = AuthRepository()
@@ -153,8 +154,8 @@ class fridge_Activity : AppCompatActivity() {
     }
 
     private fun openRecipe(recipeText: String) {
-        val intent = Intent(this, Recipe_Activity::class.java)
-        intent.putExtra(Recipe_Activity.EXTRA_RECIPE, recipeText)
+        val intent = Intent(this, RecipeActivity::class.java)
+        intent.putExtra(RecipeActivity.EXTRA_RECIPE, recipeText)
         startActivity(intent)
     }
 
@@ -225,7 +226,7 @@ class fridge_Activity : AppCompatActivity() {
         binding.quantityLayout.error = quantityError
         if (nameError != null || quantityError != null) return
 
-        val ingredient = item_Ingredient(
+        val ingredient = ItemIngredient(
             id = editingIngredientId ?: "",
             name = name,
             quantity = quantityText.toInt(),
@@ -249,7 +250,7 @@ class fridge_Activity : AppCompatActivity() {
     }
 
     /** Al pulsar una tarjeta: sus datos pasan al formulario y el botón cambia a "Update". */
-    private fun loadIngredientIntoForm(ingredient: item_Ingredient) {
+    private fun loadIngredientIntoForm(ingredient: ItemIngredient) {
         editingIngredientId = ingredient.id
         binding.nameEditText.setText(ingredient.name)
         binding.quantityEditText.setText(ingredient.quantity.toString())
@@ -307,7 +308,7 @@ class fridge_Activity : AppCompatActivity() {
 
     // ---------- Borrar ----------
 
-    private fun confirmDelete(ingredient: item_Ingredient) {
+    private fun confirmDelete(ingredient: ItemIngredient) {
         MaterialAlertDialogBuilder(this)
             .setTitle("Delete Ingredient")
             .setIcon(android.R.drawable.ic_dialog_alert)
@@ -330,7 +331,7 @@ class fridge_Activity : AppCompatActivity() {
     }
 
     private fun goToLogin() {
-        val intent = Intent(this, login_Activity::class.java)
+        val intent = Intent(this, LoginActivity::class.java)
         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         startActivity(intent)
         finish()

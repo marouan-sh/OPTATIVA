@@ -24,7 +24,7 @@ class RecipeRepository {
      *
      * Es "suspend": espera la respuesta SIN bloquear la pantalla (no usa el hilo principal).
      */
-    suspend fun generateRecipe(ingredients: List<item_Ingredient>): Result<String> {
+    suspend fun generateRecipe(ingredients: List<ItemIngredient>): Result<String> {
         return try {
             Log.d(TAG, "Requesting recipe from $MODEL_NAME with ${ingredients.size} ingredients")
             val response = model.generateContent(buildPrompt(ingredients))
@@ -49,7 +49,7 @@ class RecipeRepository {
      * Se añaden unas reglas para que la receta sea corta y concreta: cuanto menos texto
      * escribe la IA, antes responde.
      */
-    private fun buildPrompt(ingredients: List<item_Ingredient>): String {
+    private fun buildPrompt(ingredients: List<ItemIngredient>): String {
         val ingredientList = ingredients.joinToString("\n") { ingredient ->
             listOfNotNull("-", ingredient.quantity.toString(), ingredient.unit, ingredient.name)
                 .joinToString(" ")

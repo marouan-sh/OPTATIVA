@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:fitsSystemWindows="true"
     android:orientation="vertical"
-    tools:context=".Recipe_Activity">
+    tools:context=".ui.RecipeActivity">
 
     <!-- Toolbar morada (la flecha atrás se activa en Kotlin) -->
     <com.google.android.material.appbar.MaterialToolbar

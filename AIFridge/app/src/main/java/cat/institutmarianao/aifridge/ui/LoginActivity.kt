@@ -1,4 +1,4 @@
-package cat.institutmarianao.aifridge
+package cat.institutmarianao.aifridge.ui
 
 import android.content.Intent
 import android.os.Bundle
@@ -8,7 +8,7 @@ import cat.institutmarianao.aifridge.data.AuthRepository
 import cat.institutmarianao.aifridge.data.FormValidator
 import cat.institutmarianao.aifridge.databinding.ActivityLoginBinding
 
-class login_Activity : AppCompatActivity() {
+class LoginActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityLoginBinding
     private val authRepository = AuthRepository()
@@ -27,7 +27,7 @@ class login_Activity : AppCompatActivity() {
         binding.loginButton.setOnClickListener { login() }
 
         binding.signUpButton.setOnClickListener {
-            startActivity(Intent(this, register_Activity::class.java))
+            startActivity(Intent(this, RegisterActivity::class.java))
         }
     }
 
@@ -71,7 +71,7 @@ class login_Activity : AppCompatActivity() {
     }
 
     private fun goToFridge() {
-        startActivity(Intent(this, fridge_Activity::class.java))
+        startActivity(Intent(this, FridgeActivity::class.java))
         finish()
     }
 }

@@ -1,4 +1,4 @@
-package cat.institutmarianao.aifridge
+package cat.institutmarianao.aifridge.ui
 
 import android.content.Intent
 import android.os.Bundle
@@ -8,7 +8,7 @@ import cat.institutmarianao.aifridge.data.AuthRepository
 import cat.institutmarianao.aifridge.data.FormValidator
 import cat.institutmarianao.aifridge.databinding.ActivityRegisterBinding
 
-class register_Activity : AppCompatActivity() {
+class RegisterActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityRegisterBinding
     private val authRepository = AuthRepository()
@@ -62,7 +62,7 @@ class register_Activity : AppCompatActivity() {
     }
 
     private fun goToFridge() {
-        val intent = Intent(this, fridge_Activity::class.java)
+        val intent = Intent(this, FridgeActivity::class.java)
         // Borra el login y el registro del historial: al pulsar "atrás" en la nevera, la app se cierra
         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         startActivity(intent)

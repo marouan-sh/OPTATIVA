@@ -1,4 +1,4 @@
-package cat.institutmarianao.aifridge
+package cat.institutmarianao.aifridge.ui
 
 import android.app.Activity
 import android.content.Intent
@@ -18,7 +18,7 @@ object LogoutDialog {
             .setNegativeButton("Cancel", null)
             .setPositiveButton("OK") { _, _ ->
                 authRepository.logout()
-                val intent = Intent(activity, login_Activity::class.java)
+                val intent = Intent(activity, LoginActivity::class.java)
                 intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                 activity.startActivity(intent)
             }
