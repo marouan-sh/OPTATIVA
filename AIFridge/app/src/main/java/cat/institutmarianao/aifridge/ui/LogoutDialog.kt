@@ -6,7 +6,7 @@ import cat.institutmarianao.aifridge.data.AuthRepository
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 /**
- * Diálogo de "cerrar sesión" compartido por fridge_Activity y Recipe_Activity.
+ * Diálogo de "cerrar sesión" compartido por FridgeActivity y RecipeActivity.
  * Pide confirmación y, si el usuario acepta, vuelve al login borrando el historial de pantallas.
  */
 object LogoutDialog {

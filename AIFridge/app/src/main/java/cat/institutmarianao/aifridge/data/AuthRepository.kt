@@ -6,7 +6,7 @@ import com.google.firebase.auth.FirebaseUser
 
 /**
  * Única clase que habla con Firebase Authentication.
- * La usan login_Activity, register_Activity, fridge_Activity y Recipe_Activity.
+ * La usan LoginActivity, RegisterActivity, FridgeActivity y RecipeActivity.
  */
 class AuthRepository {
 

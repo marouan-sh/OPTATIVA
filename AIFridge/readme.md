@@ -42,10 +42,10 @@ Práctica del módulo optativo **A1-P · Backend al núvol** del CFGS **DAM** en
 
 | Pantalla | Activity | Layout |
 |---|---|---|
-| Login | `login_Activity` | `activity_login.xml` |
-| Registro | `register_Activity` | `activity_register.xml` |
-| Nevera | `fridge_Activity` | `activity_fridge.xml` + `item_ingredient.xml` |
-| Receta | `Recipe_Activity` | `activity_recipe.xml` |
+| Login | `ui/LoginActivity` | `activity_login.xml` |
+| Registro | `ui/RegisterActivity` | `activity_register.xml` |
+| Nevera | `ui/FridgeActivity` | `activity_fridge.xml` + `item_ingredient.xml` |
+| Receta | `ui/RecipeActivity` | `activity_recipe.xml` |
 
 <!-- Añade aquí tus capturas:
 | Login | Registro | Nevera | Receta |
