@@ -27,6 +27,6 @@
     <!-- Destello de IA -->
     <path
         android:fillColor="#FFFFD54F"
-        android:pathData="M72,20Q73.2,27.8 81,29Q73.2,30.2 72,38Q70.8,30.2 63,29Q70.8,27.8 72,20z" />
+        android:pathData="M68,24Q69,31 76,32Q69,33 68,40Q67,33 60,32Q67,31 68,24z" />
 
 </vector>
