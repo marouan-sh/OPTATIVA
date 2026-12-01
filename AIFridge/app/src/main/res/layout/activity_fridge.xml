@@ -8,7 +8,7 @@
     android:orientation="vertical"
     tools:context=".ui.FridgeActivity">
 
-    <!-- Toolbar morada -->
+    <!-- Toolbar naranja -->
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/fridgeToolbar"
         android:layout_width="match_parent"

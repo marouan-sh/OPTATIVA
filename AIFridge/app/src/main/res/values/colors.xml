@@ -3,8 +3,22 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <!-- Colores de marca de AIFridge -->
-    <color name="brand_primary">#FF6750A4</color>
-    <color name="brand_primary_container">#FFEADDFF</color>
-    <color name="brand_on_primary_container">#FF21005D</color>
+    <!-- Colores de marca de AIFridge: naranja "cocina" -->
+    <color name="brand_primary">#FFC4501E</color>
+    <color name="brand_primary_container">#FFFFDBCF</color>
+    <color name="brand_on_primary_container">#FF3A0B00</color>
+
+    <color name="brand_secondary">#FF77574C</color>
+    <color name="brand_secondary_container">#FFFFDBCF</color>
+    <color name="brand_on_secondary_container">#FF2C160D</color>
+
+    <!-- Fondos en tonos cálidos, a juego con el naranja -->
+    <color name="brand_background">#FFFFF8F6</color>
+    <color name="brand_on_background">#FF231917</color>
+    <color name="brand_surface_variant">#FFF5DED6</color>
+    <color name="brand_on_surface_variant">#FF53433E</color>
+    <color name="brand_outline">#FF85736D</color>
+    <color name="brand_surface_container">#FFFCEAE4</color>
+    <color name="brand_surface_container_high">#FFF6E4DE</color>
+    <color name="brand_surface_container_highest">#FFF1DFD8</color>
 </resources>

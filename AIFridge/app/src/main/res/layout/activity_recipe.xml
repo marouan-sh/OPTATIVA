@@ -8,7 +8,7 @@
     android:orientation="vertical"
     tools:context=".ui.RecipeActivity">
 
-    <!-- Toolbar morada (la flecha atrás se activa en Kotlin) -->
+    <!-- Toolbar naranja (la flecha atrás se activa en Kotlin) -->
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/recipeToolbar"
         android:layout_width="match_parent"
