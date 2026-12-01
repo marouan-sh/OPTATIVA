@@ -79,16 +79,16 @@ users/{uid}/ingredients/{ingredientId}
 
 ## 🔒 Firestore Security Rules
 
-Solo el usuario autenticado puede leer y escribir **sus** ingredientes:
+Están en [`firestore.rules`](firestore.rules) y publicadas en la consola de Firebase:
+
+- Cada usuario solo puede leer y escribir **sus** ingredientes (`users/{uid}/ingredients`).
+- Al crear o editar, se comprueba que el ingrediente tiene nombre y una cantidad mayor que 0.
+- Todo lo demás está prohibido.
 
 ```
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    match /users/{userId}/ingredients/{ingredientId} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
-    }
-  }
+match /users/{userId}/ingredients/{ingredientId} {
+  allow read, delete: if isOwner(userId);
+  allow create, update: if isOwner(userId) && isValidIngredient();
 }
 ```
 
@@ -102,21 +102,54 @@ La app usa el proveedor *debug* (`AIFridgeApp.kt`). En modo debug guarda en el d
 
 ---
 
+## 🧩 Estructura del código
+
+Patrón **Repository**: las pantallas nunca llaman a Firebase directamente.
+
+```
+cat.institutmarianao.aifridge
+├── AIFridgeApp            → configura Firebase y App Check al arrancar
+├── data                   → datos y Firebase
+│   ├── AuthRepository         (Authentication)
+│   ├── IngredientRepository   (Firestore)
+│   ├── RecipeRepository       (IA: Firebase AI Logic)
+│   ├── ItemIngredient         (modelo del ingrediente)
+│   ├── FormValidator          (validaciones de los formularios)
+│   └── DateUtils              (formato de fechas)
+└── ui                     → pantallas
+    ├── LoginActivity, RegisterActivity, FridgeActivity, RecipeActivity
+    ├── IngredientAdapter      (lista de ingredientes)
+    └── LogoutDialog           (cerrar sesión con confirmación)
+```
+
+---
+
+## 💡 Detalles y mejoras
+
+- **Rendimiento:** listener de Firestore que se activa en `onStart` y se para en `onStop`; llamada a la IA asíncrona con corrutinas; `ListAdapter` + `DiffUtil` para repintar solo lo que cambia.
+- **Robustez:** errores controlados en todas las llamadas a Firebase y confirmación antes de borrar o cerrar sesión.
+- **Rotación:** versión horizontal de la nevera (`layout-land`) y el formulario no se pierde al girar la pantalla.
+- **Diseño:** tema propio con los colores de la marca e icono propio de la app.
+- **Tests unitarios:** `FormValidatorTest` (validaciones y formato de fechas).
+- **Logs:** errores registrados con `Log` en los repositorios.
+
+---
+
 ## 🚀 Cómo ejecutarlo
 
 1. Clona el repositorio y entra en la carpeta de esta práctica:
    ```bash
-   git clone https://github.com/marouan-sh/NOMBRE-DEL-REPO.git
-   cd NOMBRE-DEL-REPO/AIFridge
+   git clone https://github.com/marouan-sh/OPTATIVA.git
+   cd OPTATIVA/AIFridge
    ```
    En Android Studio abre **solo la carpeta `AIFridge`** (*File → Open*), no la raíz del repositorio.
 2. Crea un proyecto en la [consola de Firebase](https://console.firebase.google.com/) y añade una app Android con el mismo `applicationId`.
 3. Descarga el archivo `google-services.json` y ponlo en `AIFridge/app/`.
 4. En Firebase activa:
    - **Authentication** → proveedor *Email/Password*
-   - **Firestore Database** (y pega las reglas de arriba)
+   - **Firestore Database** (y publica las reglas de `firestore.rules`)
    - **AI Logic** → *Gemini Developer API*
-   - **App Check** → registrar el token debug que usa `AIFridgeApp.kt` (ver abajo)
+   - **App Check** → registrar el token debug que usa `AIFridgeApp.kt` (ver el apartado App Check)
 5. Abre el proyecto en Android Studio, sincroniza Gradle y ejecuta.
 
 > ⚠️ El archivo `google-services.json` no está en el repositorio por seguridad.
@@ -132,6 +165,7 @@ La app usa el proveedor *debug* (`AIFridgeApp.kt`). En modo debug guarda en el d
 - [x] Generación de receta con Gemini
 - [x] Pantalla de receta con Markwon
 - [x] Layout adaptado a horizontal
+- [x] App Check, tema e icono propios, tests unitarios
 
 ---
 
