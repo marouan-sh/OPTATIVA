@@ -115,7 +115,7 @@ cat.institutmarianao.aifridge
 │   ├── RecipeRepository       (IA: Firebase AI Logic)
 │   ├── ItemIngredient         (modelo del ingrediente)
 │   ├── FormValidator          (validaciones de los formularios)
-│   └── DateUtils              (formato de fechas)
+│   └── DateUtils              (formato de fechas y avisos de caducidad)
 └── ui                     → pantallas
     ├── LoginActivity, RegisterActivity, FridgeActivity, RecipeActivity
     ├── IngredientAdapter      (lista de ingredientes)
@@ -129,8 +129,10 @@ cat.institutmarianao.aifridge
 - **Rendimiento:** listener de Firestore que se activa en `onStart` y se para en `onStop`; llamada a la IA asíncrona con corrutinas; `ListAdapter` + `DiffUtil` para repintar solo lo que cambia.
 - **Robustez:** errores controlados en todas las llamadas a Firebase y confirmación antes de borrar o cerrar sesión.
 - **Rotación:** versión horizontal de la nevera (`layout-land`) y el formulario no se pierde al girar la pantalla.
-- **Diseño:** tema propio con los colores de la marca e icono propio de la app.
-- **Tests unitarios:** `FormValidatorTest` (validaciones y formato de fechas).
+- **Imagen de marca:** tema propio en naranja "cocina", icono propio, logo en el login y el registro, y pantalla de inicio (splash) con el logo.
+- **Avisos de caducidad:** los ingredientes caducados se marcan en rojo y los que caducan en 3 días o menos, en naranja ("Expires tomorrow", "Expires in 2 days"...).
+- **Nevera vacía:** cuando no hay ingredientes se muestra un mensaje en lugar de una lista en blanco.
+- **Tests unitarios:** `FormValidatorTest` (validaciones) y `DateUtilsTest` (avisos de caducidad).
 - **Logs:** errores registrados con `Log` en los repositorios.
 
 ---
@@ -166,6 +168,7 @@ cat.institutmarianao.aifridge
 - [x] Pantalla de receta con Markwon
 - [x] Layout adaptado a horizontal
 - [x] App Check, tema e icono propios, tests unitarios
+- [x] Logo, splash, avisos de caducidad y mensaje de nevera vacía
 
 ---
 

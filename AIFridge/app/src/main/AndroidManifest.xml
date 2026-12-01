@@ -21,7 +21,8 @@
             android:exported="false" />
         <activity
             android:name=".ui.LoginActivity"
-            android:exported="true">
+            android:exported="true"
+            android:theme="@style/Theme.AIFridge.Starting">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

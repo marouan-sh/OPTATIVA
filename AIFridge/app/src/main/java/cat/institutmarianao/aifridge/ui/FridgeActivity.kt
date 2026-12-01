@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
+import android.view.View
 import android.widget.ArrayAdapter
 import android.widget.Spinner
 import android.widget.Toast
@@ -76,7 +77,11 @@ class FridgeActivity : AppCompatActivity() {
         // La lista se actualiza sola cada vez que algo cambia en Firestore
         ingredientsListener = ingredientRepository.listenIngredients { result ->
             result
-                .onSuccess { ingredients -> adapter.submitList(ingredients) }
+                .onSuccess { ingredients ->
+                    adapter.submitList(ingredients)
+                    // Si no hay ingredientes, se muestra el mensaje de nevera vacía
+                    binding.emptyStateView.visibility = if (ingredients.isEmpty()) View.VISIBLE else View.GONE
+                }
                 .onFailure { showMessage("Error loading ingredients: ${it.message}") }
         }
     }

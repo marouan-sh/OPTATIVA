@@ -1,14 +1,18 @@
 package cat.institutmarianao.aifridge.ui
 
+import android.graphics.Typeface
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import cat.institutmarianao.aifridge.data.DateUtils
+import cat.institutmarianao.aifridge.data.ExpirationStatus
 import cat.institutmarianao.aifridge.data.ItemIngredient
 import cat.institutmarianao.aifridge.databinding.ItemIngredientBinding
+import com.google.android.material.color.MaterialColors
 
 /**
  * Pinta cada ingrediente de la lista usando item_ingredient.xml.
@@ -37,7 +41,9 @@ class IngredientAdapter(
 
             val expiration = ingredient.expiration
             if (expiration != null) {
-                binding.itemExpirationTextView.text = DateUtils.format(expiration)
+                val daysUntil = DateUtils.daysUntil(expiration)
+                binding.itemExpirationTextView.text = DateUtils.expirationLabel(expiration, daysUntil)
+                showExpirationStatus(binding.itemExpirationTextView, DateUtils.expirationStatus(daysUntil))
                 binding.itemExpirationTextView.visibility = View.VISIBLE
             } else {
                 binding.itemExpirationTextView.visibility = View.GONE
@@ -45,6 +51,20 @@ class IngredientAdapter(
 
             binding.ingredientCard.setOnClickListener { onItemClick(ingredient) }
             binding.deleteButton.setOnClickListener { onDeleteClick(ingredient) }
+        }
+
+        /**
+         * Colorea la fecha según el estado: rojo si ha caducado, naranja si caduca pronto
+         * y gris normal si no. Se pone siempre, porque las tarjetas se reutilizan al hacer scroll.
+         */
+        private fun showExpirationStatus(textView: TextView, status: ExpirationStatus) {
+            val colorAttr = when (status) {
+                ExpirationStatus.EXPIRED -> com.google.android.material.R.attr.colorError
+                ExpirationStatus.EXPIRES_SOON -> androidx.appcompat.R.attr.colorPrimary
+                ExpirationStatus.OK -> com.google.android.material.R.attr.colorOnSurfaceVariant
+            }
+            textView.setTextColor(MaterialColors.getColor(textView, colorAttr))
+            textView.setTypeface(null, if (status == ExpirationStatus.OK) Typeface.NORMAL else Typeface.BOLD)
         }
     }
 

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logo de AIFridge: el mismo dibujo que el icono de la app, en un círculo naranja -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Círculo de fondo -->
+    <path
+        android:fillColor="@color/brand_primary"
+        android:pathData="M54,0a54,54 0,1 1,0 108a54,54 0,1 1,0 -108z" />
+
+    <!-- Nevera y destello, ampliados para llenar el círculo -->
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:scaleX="1.4"
+        android:scaleY="1.4">
+
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M43,30h22a5,5 0,0 1,5 5v40a5,5 0,0 1,-5 5h-22a5,5 0,0 1,-5 -5v-40a5,5 0,0 1,5 -5z" />
+        <path
+            android:fillColor="@color/brand_primary"
+            android:pathData="M38,47h32v2.5h-32z" />
+        <path
+            android:fillColor="@color/brand_primary"
+            android:pathData="M43,36h2.5v7h-2.5z" />
+        <path
+            android:fillColor="@color/brand_primary"
+            android:pathData="M43,54h2.5v12h-2.5z" />
+        <path
+            android:fillColor="#FFFFD54F"
+            android:pathData="M68,24Q69,31 76,32Q69,33 68,40Q67,33 60,32Q67,31 68,24z" />
+    </group>
+
+</vector>

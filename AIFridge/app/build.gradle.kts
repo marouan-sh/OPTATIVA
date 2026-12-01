@@ -57,4 +57,7 @@ dependencies {
 
     // Markdown para la receta
     implementation("io.noties.markwon:core:4.6.2")
+
+    // Pantalla de inicio (splash) también en Android 11 y anteriores
+    implementation("androidx.core:core-splashscreen:1.0.1")
 }

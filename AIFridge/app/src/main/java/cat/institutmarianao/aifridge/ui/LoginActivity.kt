@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import cat.institutmarianao.aifridge.data.AuthRepository
 import cat.institutmarianao.aifridge.data.FormValidator
 import cat.institutmarianao.aifridge.databinding.ActivityLoginBinding
@@ -14,6 +15,8 @@ class LoginActivity : AppCompatActivity() {
     private val authRepository = AuthRepository()
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Pantalla de inicio con el logo: se llama ANTES de super.onCreate()
+        installSplashScreen()
         super.onCreate(savedInstanceState)
         binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
