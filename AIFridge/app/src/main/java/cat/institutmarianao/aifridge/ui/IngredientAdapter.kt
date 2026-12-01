@@ -59,7 +59,7 @@ class IngredientAdapter(
          */
         private fun showExpirationStatus(textView: TextView, status: ExpirationStatus) {
             val colorAttr = when (status) {
-                ExpirationStatus.EXPIRED -> com.google.android.material.R.attr.colorError
+                ExpirationStatus.EXPIRED -> androidx.appcompat.R.attr.colorError
                 ExpirationStatus.EXPIRES_SOON -> androidx.appcompat.R.attr.colorPrimary
                 ExpirationStatus.OK -> com.google.android.material.R.attr.colorOnSurfaceVariant
             }
