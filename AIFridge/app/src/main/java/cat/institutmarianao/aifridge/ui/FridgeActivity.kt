@@ -15,6 +15,7 @@ import cat.institutmarianao.aifridge.R
 import cat.institutmarianao.aifridge.data.AuthRepository
 import cat.institutmarianao.aifridge.data.DateUtils
 import cat.institutmarianao.aifridge.data.FormValidator
+import cat.institutmarianao.aifridge.data.IngredientOptions
 import cat.institutmarianao.aifridge.data.IngredientRepository
 import cat.institutmarianao.aifridge.data.RecipeRepository
 import cat.institutmarianao.aifridge.data.ItemIngredient
@@ -82,7 +83,7 @@ class FridgeActivity : AppCompatActivity() {
                     // Si no hay ingredientes, se muestra el mensaje de nevera vacía
                     binding.emptyStateView.visibility = if (ingredients.isEmpty()) View.VISIBLE else View.GONE
                 }
-                .onFailure { showMessage("Error loading ingredients: ${it.message}") }
+                .onFailure { showMessage(getString(R.string.error_loading_ingredients, it.message.orEmpty())) }
         }
     }
 
@@ -136,25 +137,28 @@ class FridgeActivity : AppCompatActivity() {
     private fun generateRecipe() {
         val ingredients = adapter.currentList
         if (ingredients.isEmpty()) {
-            showMessage("Add some ingredients first")
+            showMessage(getString(R.string.msg_add_ingredients_first))
             return
         }
 
         progressDialog = MaterialAlertDialogBuilder(this)
-            .setTitle("Generating Recipe")
-            .setMessage("Please wait while Gemini generates a recipe suggestion for you...")
+            .setTitle(R.string.dialog_generating_title)
+            .setMessage(R.string.dialog_generating_message)
             .setCancelable(false)
             .show()
+
+        // La receta se escribe en el idioma de la app ("English", "Spanish" o "French")
+        val language = getString(R.string.recipe_language)
 
         // Corrutina: espera a la IA sin bloquear la pantalla.
         // Si se cierra la Activity, se cancela sola.
         lifecycleScope.launch {
-            val result = recipeRepository.generateRecipe(ingredients)
+            val result = recipeRepository.generateRecipe(ingredients, language)
             dismissProgressDialog()
 
             result
                 .onSuccess { recipeText -> openRecipe(recipeText) }
-                .onFailure { showMessage("Error generating recipe: ${it.message}") }
+                .onFailure { showMessage(getString(R.string.error_generating_recipe, it.message.orEmpty())) }
         }
     }
 
@@ -176,24 +180,35 @@ class FridgeActivity : AppCompatActivity() {
 
     // ---------- Spinners ----------
 
+    /**
+     * Los spinners MUESTRAN los textos traducidos (R.array.unit_labels / category_labels),
+     * pero se GUARDA el código de IngredientOptions, que no depende del idioma.
+     * La posición 0 es "[Unit]" / "[Category]" y significa "sin valor".
+     */
     private fun setupSpinners() {
-        binding.unitSpinner.adapter = createSpinnerAdapter(UNITS)
-        binding.categorySpinner.adapter = createSpinnerAdapter(CATEGORIES)
+        binding.unitSpinner.adapter = createSpinnerAdapter(
+            getString(R.string.spinner_unit_placeholder), resources.getStringArray(R.array.unit_labels)
+        )
+        binding.categorySpinner.adapter = createSpinnerAdapter(
+            getString(R.string.spinner_category_placeholder), resources.getStringArray(R.array.category_labels)
+        )
     }
 
-    private fun createSpinnerAdapter(items: List<String>) =
-        ArrayAdapter(this, android.R.layout.simple_spinner_item, items).apply {
+    private fun createSpinnerAdapter(placeholder: String, labels: Array<String>) =
+        ArrayAdapter(this, android.R.layout.simple_spinner_item, listOf(placeholder) + labels).apply {
             setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         }
 
-    /** La posición 0 es "[Unit]" / "[Category]", que significa "sin valor" (null). */
-    private fun selectedValue(spinner: Spinner, items: List<String>): String? {
+    /** Código de la opción elegida ("grams"...), o null si está en la posición 0. */
+    private fun selectedCode(spinner: Spinner, codes: List<String>): String? {
         val position = spinner.selectedItemPosition
-        return if (position > 0) items[position] else null
+        return if (position > 0) codes[position - 1] else null
     }
 
-    private fun selectValue(spinner: Spinner, items: List<String>, value: String?) {
-        spinner.setSelection(items.indexOf(value).coerceAtLeast(0))
+    /** Selecciona la opción de un código guardado (+1 por el placeholder; si no existe, posición 0). */
+    private fun selectCode(spinner: Spinner, codes: List<String>, code: String?) {
+        val index = codes.indexOf(code)
+        spinner.setSelection(if (index >= 0) index + 1 else 0)
     }
 
     // ---------- Lista ----------
@@ -227,21 +242,21 @@ class FridgeActivity : AppCompatActivity() {
         // Errores de todos los campos a la vez
         val nameError = FormValidator.validateIngredientName(name)
         val quantityError = FormValidator.validateQuantity(quantityText)
-        binding.nameLayout.error = nameError
-        binding.quantityLayout.error = quantityError
+        binding.nameLayout.error = nameError?.let { getString(it) }
+        binding.quantityLayout.error = quantityError?.let { getString(it) }
         if (nameError != null || quantityError != null) return
 
         val ingredient = ItemIngredient(
             id = editingIngredientId ?: "",
             name = name,
             quantity = quantityText.toInt(),
-            unit = selectedValue(binding.unitSpinner, UNITS),
-            category = selectedValue(binding.categorySpinner, CATEGORIES),
+            unit = selectedCode(binding.unitSpinner, IngredientOptions.UNITS),
+            category = selectedCode(binding.categorySpinner, IngredientOptions.CATEGORIES),
             expiration = selectedExpiration
         )
 
         val onResult: (Result<Unit>) -> Unit = { result ->
-            result.onFailure { showMessage("Error saving ingredient: ${it.message}") }
+            result.onFailure { showMessage(getString(R.string.error_saving_ingredient, it.message.orEmpty())) }
         }
 
         if (editingIngredientId == null) {
@@ -259,8 +274,8 @@ class FridgeActivity : AppCompatActivity() {
         editingIngredientId = ingredient.id
         binding.nameEditText.setText(ingredient.name)
         binding.quantityEditText.setText(ingredient.quantity.toString())
-        selectValue(binding.unitSpinner, UNITS, ingredient.unit)
-        selectValue(binding.categorySpinner, CATEGORIES, ingredient.category)
+        selectCode(binding.unitSpinner, IngredientOptions.UNITS, ingredient.unit)
+        selectCode(binding.categorySpinner, IngredientOptions.CATEGORIES, ingredient.category)
         setExpiration(ingredient.expiration)
         clearErrors()
         updateFormMode()
@@ -286,7 +301,9 @@ class FridgeActivity : AppCompatActivity() {
 
     /** Texto del botón según si estamos añadiendo o editando. */
     private fun updateFormMode() {
-        binding.addButton.text = if (editingIngredientId == null) "Add Ingredient" else "Update Ingredient"
+        binding.addButton.setText(
+            if (editingIngredientId == null) R.string.button_add_ingredient else R.string.button_update_ingredient
+        )
     }
 
     // ---------- Fecha de caducidad ----------
@@ -295,7 +312,7 @@ class FridgeActivity : AppCompatActivity() {
         if (findDatePicker() != null) return // ya está abierto
 
         val picker = MaterialDatePicker.Builder.datePicker()
-            .setTitleText("Expiration date")
+            .setTitleText(R.string.date_picker_title)
             .setSelection(selectedExpiration?.time ?: MaterialDatePicker.todayInUtcMilliseconds())
             .build()
         picker.addOnPositiveButtonClickListener { millis -> setExpiration(Date(millis)) }
@@ -315,13 +332,13 @@ class FridgeActivity : AppCompatActivity() {
 
     private fun confirmDelete(ingredient: ItemIngredient) {
         MaterialAlertDialogBuilder(this)
-            .setTitle("Delete Ingredient")
+            .setTitle(R.string.dialog_delete_title)
             .setIcon(android.R.drawable.ic_dialog_alert)
-            .setMessage("Are you sure you want to delete '${ingredient.name}'?")
-            .setNegativeButton("Cancel", null)
-            .setPositiveButton("OK") { _, _ ->
+            .setMessage(getString(R.string.dialog_delete_message, ingredient.name))
+            .setNegativeButton(R.string.dialog_cancel, null)
+            .setPositiveButton(R.string.dialog_ok) { _, _ ->
                 ingredientRepository.deleteIngredient(ingredient.id) { result ->
-                    result.onFailure { showMessage("Error deleting ingredient: ${it.message}") }
+                    result.onFailure { showMessage(getString(R.string.error_deleting_ingredient, it.message.orEmpty())) }
                 }
                 // Si estábamos editando ese mismo ingrediente, se limpia el formulario
                 if (editingIngredientId == ingredient.id) clearForm()
@@ -343,12 +360,6 @@ class FridgeActivity : AppCompatActivity() {
     }
 
     companion object {
-        private val UNITS = listOf("[Unit]", "units", "grams", "kg", "liters", "ml", "packs")
-        private val CATEGORIES = listOf(
-            "[Category]", "Fruit & Vegs", "Meat & Fish", "Dairy & Eggs", "Bakery & Bread",
-            "Grains & Pasta", "Sauces & Condiments", "Drinks", "Leftovers", "Other"
-        )
-
         private const val DATE_PICKER_TAG = "expirationDatePicker"
         private const val KEY_EDITING_ID = "editingIngredientId"
         private const val KEY_EXPIRATION = "selectedExpiration"

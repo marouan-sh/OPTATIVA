@@ -9,7 +9,8 @@ import java.util.Date
 import java.util.TimeZone
 
 /**
- * Tests unitarios de los avisos de caducidad.
+ * Tests unitarios de los avisos de caducidad (días que faltan y estado).
+ * El texto del aviso está traducido en strings.xml y lo pone IngredientAdapter.
  * "Hoy" se fija al 10/12/2026 para que los resultados no dependan del día en que se ejecutan.
  */
 class DateUtilsTest {
@@ -52,17 +53,5 @@ class DateUtilsTest {
         assertEquals(ExpirationStatus.EXPIRES_SOON, DateUtils.expirationStatus(0))
         assertEquals(ExpirationStatus.EXPIRES_SOON, DateUtils.expirationStatus(3))
         assertEquals(ExpirationStatus.OK, DateUtils.expirationStatus(4))
-    }
-
-    // ---------- Texto de la tarjeta ----------
-
-    @Test
-    fun label_showsWarningOrDate() {
-        val date = utcDate(2026, Calendar.DECEMBER, 31)
-        assertEquals("Expired · 31/12/2026", DateUtils.expirationLabel(date, -2))
-        assertEquals("Expires today", DateUtils.expirationLabel(date, 0))
-        assertEquals("Expires tomorrow", DateUtils.expirationLabel(date, 1))
-        assertEquals("Expires in 3 days", DateUtils.expirationLabel(date, 3))
-        assertEquals("31/12/2026", DateUtils.expirationLabel(date, 10))
     }
 }

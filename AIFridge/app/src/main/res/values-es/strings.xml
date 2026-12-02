@@ -1,0 +1,107 @@
+<resources>
+    <!-- Textos en CASTELLANO -->
+    <string name="slogan">Tu nevera inteligente</string>
+    <string name="cd_logo">Logo de AIFridge</string>
+
+    <!-- Login y registro -->
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Contraseña</string>
+    <string name="hint_confirm_password">Confirmar contraseña</string>
+    <string name="button_login">Iniciar sesión</string>
+    <string name="button_sign_up_prompt">¿No tienes cuenta? Regístrate</string>
+    <string name="title_register">Crear una cuenta nueva</string>
+    <string name="button_register">Registrarse</string>
+
+    <!-- Validación de formularios -->
+    <string name="error_email_required">El email es obligatorio</string>
+    <string name="error_email_invalid">El formato del email no es correcto.</string>
+    <string name="error_password_required">La contraseña es obligatoria</string>
+    <string name="error_password_too_short">La contraseña debe tener al menos 6 caracteres.</string>
+    <string name="error_passwords_do_not_match">Las contraseñas no coinciden</string>
+    <string name="error_name_required">El nombre es obligatorio</string>
+    <string name="error_quantity_required">La cantidad es obligatoria</string>
+    <string name="error_quantity_invalid">La cantidad debe ser un número positivo</string>
+
+    <!-- Errores de Firebase Authentication -->
+    <string name="error_login_generic">Error al iniciar sesión</string>
+    <string name="error_register_generic">Error al registrarse</string>
+    <string name="auth_error_invalid_email">El formato del email no es correcto.</string>
+    <string name="auth_error_email_in_use">Este email ya está registrado con otra cuenta.</string>
+    <string name="auth_error_weak_password">La contraseña es demasiado débil. Usa al menos 6 caracteres.</string>
+    <string name="auth_error_invalid_credentials">El email o la contraseña no son correctos.</string>
+    <string name="auth_error_user_disabled">Esta cuenta está desactivada.</string>
+    <string name="auth_error_too_many_requests">Demasiados intentos. Vuelve a probar más tarde.</string>
+    <string name="auth_error_network">No hay conexión a internet. Revisa tu red.</string>
+
+    <!-- Nevera: formulario -->
+    <string name="hint_ingredient_name">Ingrediente (ej. pechuga de pollo)</string>
+    <string name="hint_quantity">Cantidad (ej. 2)</string>
+    <string name="hint_expiration">Caducidad (ej. 31/12/2025)</string>
+    <string name="date_picker_title">Fecha de caducidad</string>
+    <string name="button_add_ingredient">Añadir</string>
+    <string name="button_update_ingredient">Actualizar</string>
+    <string name="button_clear">Limpiar</string>
+
+    <!-- Spinners -->
+    <string name="spinner_unit_placeholder">[Unidad]</string>
+    <string name="spinner_category_placeholder">[Categoría]</string>
+
+    <!-- Unidades y categorías (mismo orden que en values/strings.xml) -->
+    <string-array name="unit_labels">
+        <item>unidades</item>
+        <item>gramos</item>
+        <item>kg</item>
+        <item>litros</item>
+        <item>ml</item>
+        <item>paquetes</item>
+    </string-array>
+    <string-array name="category_labels">
+        <item>Fruta y verdura</item>
+        <item>Carne y pescado</item>
+        <item>Lácteos y huevos</item>
+        <item>Panadería</item>
+        <item>Cereales y pasta</item>
+        <item>Salsas y condimentos</item>
+        <item>Bebidas</item>
+        <item>Sobras</item>
+        <item>Otros</item>
+    </string-array>
+
+    <!-- Nevera: lista -->
+    <string name="cd_delete_ingredient">Borrar ingrediente</string>
+    <string name="empty_fridge_title">Tu nevera está vacía</string>
+    <string name="empty_fridge_message">Añade tu primer ingrediente para empezar</string>
+    <string name="expired_on">Caducado · %1$s</string>
+    <string name="expires_today">Caduca hoy</string>
+    <string name="expires_tomorrow">Caduca mañana</string>
+    <plurals name="expires_in_days">
+        <item quantity="one">Caduca en %d día</item>
+        <item quantity="other">Caduca en %d días</item>
+    </plurals>
+
+    <!-- Menú -->
+    <string name="menu_generate_recipe">Generar receta</string>
+    <string name="menu_logout">Cerrar sesión</string>
+
+    <!-- Diálogos -->
+    <string name="dialog_ok">Aceptar</string>
+    <string name="dialog_cancel">Cancelar</string>
+    <string name="dialog_delete_title">Borrar ingrediente</string>
+    <string name="dialog_delete_message">¿Seguro que quieres borrar «%1$s»?</string>
+    <string name="dialog_logout_title">Cerrar sesión</string>
+    <string name="dialog_logout_message">¿Seguro que quieres cerrar la sesión?</string>
+    <string name="dialog_generating_title">Generando receta</string>
+    <string name="dialog_generating_message">Espera mientras Gemini prepara una receta para ti…</string>
+
+    <!-- Mensajes (Toast) -->
+    <string name="msg_add_ingredients_first">Añade primero algún ingrediente</string>
+    <string name="error_loading_ingredients">Error al cargar los ingredientes: %1$s</string>
+    <string name="error_saving_ingredient">Error al guardar el ingrediente: %1$s</string>
+    <string name="error_deleting_ingredient">Error al borrar el ingrediente: %1$s</string>
+    <string name="error_generating_recipe">Error al generar la receta: %1$s</string>
+
+    <!-- Receta -->
+    <string name="title_recipe">Sugerir una receta</string>
+    <string name="recipe_not_available">No hay ninguna receta.</string>
+    <string name="recipe_language">Spanish</string>
+</resources>

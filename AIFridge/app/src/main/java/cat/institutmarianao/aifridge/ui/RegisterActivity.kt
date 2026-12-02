@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
+import cat.institutmarianao.aifridge.R
 import cat.institutmarianao.aifridge.data.AuthRepository
 import cat.institutmarianao.aifridge.data.FormValidator
 import cat.institutmarianao.aifridge.databinding.ActivityRegisterBinding
@@ -35,7 +36,7 @@ class RegisterActivity : AppCompatActivity() {
             setLoading(false)
             result
                 .onSuccess { goToFridge() }
-                .onFailure { showError(it.message ?: "Error on register") }
+                .onFailure { showError(AuthErrorMessages.get(this, it, R.string.error_register_generic)) }
         }
     }
 
@@ -45,9 +46,10 @@ class RegisterActivity : AppCompatActivity() {
         val passwordError = FormValidator.validateNewPassword(password)
         val confirmError = FormValidator.validatePasswordConfirmation(password, confirmPassword)
 
-        binding.registerEmailLayout.error = emailError
-        binding.registerPasswordLayout.error = passwordError
-        binding.confirmPasswordLayout.error = confirmError
+        // FormValidator devuelve el id del texto: getString() lo pone en el idioma de la app
+        binding.registerEmailLayout.error = emailError?.let { getString(it) }
+        binding.registerPasswordLayout.error = passwordError?.let { getString(it) }
+        binding.confirmPasswordLayout.error = confirmError?.let { getString(it) }
 
         return emailError == null && passwordError == null && confirmError == null
     }

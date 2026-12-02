@@ -22,12 +22,15 @@ class RecipeRepository {
     /**
      * Pide a la IA una receta con los ingredientes. Devuelve el texto en Markdown.
      *
+     * @param language idioma en el que se tiene que escribir la receta, en inglés ("Spanish"...).
+     *                 Lo decide la pantalla según el idioma de la app (R.string.recipe_language).
+     *
      * Es "suspend": espera la respuesta SIN bloquear la pantalla (no usa el hilo principal).
      */
-    suspend fun generateRecipe(ingredients: List<ItemIngredient>): Result<String> {
+    suspend fun generateRecipe(ingredients: List<ItemIngredient>, language: String): Result<String> {
         return try {
             Log.d(TAG, "Requesting recipe from $MODEL_NAME with ${ingredients.size} ingredients")
-            val response = model.generateContent(buildPrompt(ingredients))
+            val response = model.generateContent(buildPrompt(ingredients, language))
             val text = response.text
             Log.d(TAG, "Recipe received (${text?.length ?: 0} characters)")
             if (text.isNullOrBlank()) {
@@ -49,7 +52,7 @@ class RecipeRepository {
      * Se añaden unas reglas para que la receta sea corta y concreta: cuanto menos texto
      * escribe la IA, antes responde.
      */
-    private fun buildPrompt(ingredients: List<ItemIngredient>): String {
+    private fun buildPrompt(ingredients: List<ItemIngredient>, language: String): String {
         val ingredientList = ingredients.joinToString("\n") { ingredient ->
             listOfNotNull("-", ingredient.quantity.toString(), ingredient.unit, ingredient.name)
                 .joinToString(" ")
@@ -62,6 +65,7 @@ class RecipeRepository {
             |- You don't need to use every ingredient: choose the ones that go well together.
             |- Keep it short: at most 6 instruction steps, one or two sentences each.
             |- Reply only with the recipe, without any introduction or final comments.
+            |- Write the whole recipe in $language.
             |Please format the response using simple Markdown:
             |- Use a main heading for the recipe **Title**.
             |- Use subheadings like **Ingredients** and **Instructions** in bold.

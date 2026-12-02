@@ -10,7 +10,8 @@ import java.util.TimeZone
 enum class ExpirationStatus { EXPIRED, EXPIRES_SOON, OK }
 
 /**
- * Formato de las fechas de caducidad (dd/MM/yyyy) y avisos de caducidad.
+ * Formato de las fechas de caducidad (dd/MM/yyyy) y cálculo de los avisos de caducidad.
+ * El texto del aviso ("Expires tomorrow"...) lo pone IngredientAdapter, traducido.
  *
  * El DatePicker de Material devuelve la fecha a las 00:00 en UTC, por eso se trabaja
  * también en UTC: así siempre se muestra el mismo día que eligió el usuario.
@@ -47,14 +48,5 @@ object DateUtils {
         daysUntil < 0 -> ExpirationStatus.EXPIRED
         daysUntil <= EXPIRES_SOON_DAYS -> ExpirationStatus.EXPIRES_SOON
         else -> ExpirationStatus.OK
-    }
-
-    /** Texto que se muestra en la tarjeta: la fecha, o un aviso si caduca pronto o ya ha caducado. */
-    fun expirationLabel(expiration: Date, daysUntil: Long): String = when {
-        daysUntil < 0 -> "Expired · ${format(expiration)}"
-        daysUntil == 0L -> "Expires today"
-        daysUntil == 1L -> "Expires tomorrow"
-        daysUntil <= EXPIRES_SOON_DAYS -> "Expires in $daysUntil days"
-        else -> format(expiration)
     }
 }

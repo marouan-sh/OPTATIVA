@@ -15,7 +15,7 @@
         <activity
             android:name=".ui.RecipeActivity"
             android:exported="false"
-            android:label="Suggest a Recipe" />
+            android:label="@string/title_recipe" />
         <activity
             android:name=".ui.FridgeActivity"
             android:exported="false" />

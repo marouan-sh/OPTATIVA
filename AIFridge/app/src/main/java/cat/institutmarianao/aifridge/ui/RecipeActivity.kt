@@ -28,7 +28,7 @@ class RecipeActivity : AppCompatActivity() {
 
         val recipeText = intent.getStringExtra(EXTRA_RECIPE)
         if (recipeText.isNullOrBlank()) {
-            binding.recipeTextView.text = "No recipe available."
+            binding.recipeTextView.setText(R.string.recipe_not_available)
         } else {
             Markwon.create(this).setMarkdown(binding.recipeTextView, recipeText)
         }

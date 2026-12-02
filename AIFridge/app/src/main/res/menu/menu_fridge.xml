@@ -6,14 +6,14 @@
     <item
         android:id="@+id/action_generate_recipe"
         android:icon="@drawable/ic_auto_awesome"
-        android:title="Generate recipe"
+        android:title="@string/menu_generate_recipe"
         app:showAsAction="ifRoom" />
 
     <!-- Cerrar sesión -->
     <item
         android:id="@+id/action_logout"
         android:icon="@drawable/ic_logout"
-        android:title="Logout"
+        android:title="@string/menu_logout"
         app:showAsAction="ifRoom" />
 
 </menu>

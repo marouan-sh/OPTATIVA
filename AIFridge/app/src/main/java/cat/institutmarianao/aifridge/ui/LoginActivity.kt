@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import cat.institutmarianao.aifridge.R
 import cat.institutmarianao.aifridge.data.AuthRepository
 import cat.institutmarianao.aifridge.data.FormValidator
 import cat.institutmarianao.aifridge.databinding.ActivityLoginBinding
@@ -47,7 +48,7 @@ class LoginActivity : AppCompatActivity() {
             setLoading(false)
             result
                 .onSuccess { goToFridge() }
-                .onFailure { showError(it.message ?: "Error on login") }
+                .onFailure { showError(AuthErrorMessages.get(this, it, R.string.error_login_generic)) }
         }
     }
 
@@ -56,8 +57,9 @@ class LoginActivity : AppCompatActivity() {
         val emailError = FormValidator.validateEmail(email)
         val passwordError = FormValidator.validateLoginPassword(password)
 
-        binding.emailLayout.error = emailError
-        binding.passwordLayout.error = passwordError
+        // FormValidator devuelve el id del texto: getString() lo pone en el idioma de la app
+        binding.emailLayout.error = emailError?.let { getString(it) }
+        binding.passwordLayout.error = passwordError?.let { getString(it) }
 
         return emailError == null && passwordError == null
     }

@@ -114,11 +114,13 @@ cat.institutmarianao.aifridge
 │   ├── IngredientRepository   (Firestore)
 │   ├── RecipeRepository       (IA: Firebase AI Logic)
 │   ├── ItemIngredient         (modelo del ingrediente)
+│   ├── IngredientOptions      (códigos de unidades y categorías)
 │   ├── FormValidator          (validaciones de los formularios)
 │   └── DateUtils              (formato de fechas y avisos de caducidad)
 └── ui                     → pantallas
     ├── LoginActivity, RegisterActivity, FridgeActivity, RecipeActivity
     ├── IngredientAdapter      (lista de ingredientes)
+    ├── AuthErrorMessages      (errores de Firebase traducidos)
     └── LogoutDialog           (cerrar sesión con confirmación)
 ```
 
@@ -132,6 +134,7 @@ cat.institutmarianao.aifridge
 - **Imagen de marca:** tema propio en naranja "cocina", icono propio, logo en el login y el registro, y pantalla de inicio (splash) con el logo.
 - **Avisos de caducidad:** los ingredientes caducados se marcan en rojo y los que caducan en 3 días o menos, en naranja ("Expires tomorrow", "Expires in 2 days"...).
 - **Nevera vacía:** cuando no hay ingredientes se muestra un mensaje en lugar de una lista en blanco.
+- **Idiomas:** inglés (por defecto), castellano y francés, según el idioma del móvil. En Firestore se guarda un código fijo para las unidades y categorías (`"grams"`), y en pantalla se muestra traducido, así los datos no dependen del idioma. La IA escribe la receta en el idioma de la app, y los errores habituales de Firebase también se traducen.
 - **Tests unitarios:** `FormValidatorTest` (validaciones) y `DateUtilsTest` (avisos de caducidad).
 - **Logs:** errores registrados con `Log` en los repositorios.
 
@@ -169,6 +172,7 @@ cat.institutmarianao.aifridge
 - [x] Layout adaptado a horizontal
 - [x] App Check, tema e icono propios, tests unitarios
 - [x] Logo, splash, avisos de caducidad y mensaje de nevera vacía
+- [x] App traducida: inglés, castellano y francés
 
 ---
 
