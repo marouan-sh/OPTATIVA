@@ -135,10 +135,18 @@ class FridgeActivity : AppCompatActivity() {
      * al día), así que no hace falta volver a pedirlos a Firestore.
      */
     private fun generateRecipe() {
-        val ingredients = adapter.currentList
+        // A la IA solo se le envían los ingredientes que NO han caducado
+        val allIngredients = adapter.currentList
+        val ingredients = allIngredients.filterNot { DateUtils.isExpired(it.expiration) }
+        val expiredCount = allIngredients.size - ingredients.size
+
         if (ingredients.isEmpty()) {
-            showMessage(getString(R.string.msg_add_ingredients_first))
+            val message = if (expiredCount > 0) R.string.msg_all_ingredients_expired else R.string.msg_add_ingredients_first
+            showMessage(getString(message))
             return
+        }
+        if (expiredCount > 0) {
+            showMessage(resources.getQuantityString(R.plurals.msg_expired_not_used, expiredCount, expiredCount))
         }
 
         progressDialog = MaterialAlertDialogBuilder(this)

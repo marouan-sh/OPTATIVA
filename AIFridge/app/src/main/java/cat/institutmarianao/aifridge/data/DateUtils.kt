@@ -49,4 +49,8 @@ object DateUtils {
         daysUntil <= EXPIRES_SOON_DAYS -> ExpirationStatus.EXPIRES_SOON
         else -> ExpirationStatus.OK
     }
+
+    /** true si el ingrediente tiene fecha de caducidad y ya ha pasado. */
+    fun isExpired(expiration: Date?, today: Calendar = Calendar.getInstance()): Boolean =
+        expiration != null && daysUntil(expiration, today) < 0
 }

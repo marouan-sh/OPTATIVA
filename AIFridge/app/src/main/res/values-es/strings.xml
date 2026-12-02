@@ -95,6 +95,11 @@
 
     <!-- Mensajes (Toast) -->
     <string name="msg_add_ingredients_first">Añade primero algún ingrediente</string>
+    <string name="msg_all_ingredients_expired">Todos tus ingredientes han caducado. Añade alguno fresco para generar una receta.</string>
+    <plurals name="msg_expired_not_used">
+        <item quantity="one">No se ha usado %d ingrediente caducado en la receta</item>
+        <item quantity="other">No se han usado %d ingredientes caducados en la receta</item>
+    </plurals>
     <string name="error_loading_ingredients">Error al cargar los ingredientes: %1$s</string>
     <string name="error_saving_ingredient">Error al guardar el ingrediente: %1$s</string>
     <string name="error_deleting_ingredient">Error al borrar el ingrediente: %1$s</string>

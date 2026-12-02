@@ -96,6 +96,11 @@
 
     <!-- Mensajes (Toast) -->
     <string name="msg_add_ingredients_first">Add some ingredients first</string>
+    <string name="msg_all_ingredients_expired">All your ingredients have expired. Add fresh ones to get a recipe.</string>
+    <plurals name="msg_expired_not_used">
+        <item quantity="one">%d expired ingredient was not used in the recipe</item>
+        <item quantity="other">%d expired ingredients were not used in the recipe</item>
+    </plurals>
     <string name="error_loading_ingredients">Error loading ingredients: %1$s</string>
     <string name="error_saving_ingredient">Error saving ingredient: %1$s</string>
     <string name="error_deleting_ingredient">Error deleting ingredient: %1$s</string>

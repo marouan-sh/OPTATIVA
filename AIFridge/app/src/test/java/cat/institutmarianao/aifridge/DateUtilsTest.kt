@@ -54,4 +54,14 @@ class DateUtilsTest {
         assertEquals(ExpirationStatus.EXPIRES_SOON, DateUtils.expirationStatus(3))
         assertEquals(ExpirationStatus.OK, DateUtils.expirationStatus(4))
     }
+
+    // ---------- Caducado ----------
+
+    @Test
+    fun isExpired_onlyPastDates() {
+        assertEquals(true, DateUtils.isExpired(utcDate(2026, Calendar.DECEMBER, 9), today))
+        assertEquals(false, DateUtils.isExpired(utcDate(2026, Calendar.DECEMBER, 10), today))
+        assertEquals(false, DateUtils.isExpired(utcDate(2026, Calendar.DECEMBER, 31), today))
+        assertEquals(false, DateUtils.isExpired(null, today))
+    }
 }

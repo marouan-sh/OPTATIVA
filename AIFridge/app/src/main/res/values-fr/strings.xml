@@ -96,6 +96,12 @@
 
     <!-- Mensajes (Toast) -->
     <string name="msg_add_ingredients_first">Ajoute d\'abord quelques ingrédients</string>
+    <string name="msg_all_ingredients_expired">Tous tes ingrédients sont périmés. Ajoute-en des frais pour obtenir une recette.</string>
+    <plurals name="msg_expired_not_used">
+        <item quantity="one">%d ingrédient périmé n\'a pas été utilisé dans la recette</item>
+        <item quantity="many">%d ingrédients périmés n\'ont pas été utilisés dans la recette</item>
+        <item quantity="other">%d ingrédients périmés n\'ont pas été utilisés dans la recette</item>
+    </plurals>
     <string name="error_loading_ingredients">Erreur lors du chargement des ingrédients : %1$s</string>
     <string name="error_saving_ingredient">Erreur lors de l\'enregistrement de l\'ingrédient : %1$s</string>
     <string name="error_deleting_ingredient">Erreur lors de la suppression de l\'ingrédient : %1$s</string>
