@@ -89,6 +89,11 @@ class FridgeActivity : AppCompatActivity() {
 
     override fun onStop() {
         super.onStop()
+        stopListeningIngredients()
+    }
+
+    /** Para el listener de Firestore (al salir de la pantalla o antes de cerrar la sesión). */
+    private fun stopListeningIngredients() {
         ingredientsListener?.remove()
         ingredientsListener = null
     }
@@ -122,7 +127,8 @@ class FridgeActivity : AppCompatActivity() {
             true
         }
         R.id.action_logout -> {
-            LogoutDialog.show(this, authRepository)
+            // Se para el listener ANTES de cerrar la sesión, para que Firestore no dé PERMISSION_DENIED
+            LogoutDialog.show(this, authRepository) { stopListeningIngredients() }
             true
         }
         else -> super.onOptionsItemSelected(item)
