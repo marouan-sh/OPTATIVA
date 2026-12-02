@@ -19,6 +19,7 @@ import cat.institutmarianao.aifridge.data.IngredientOptions
 import cat.institutmarianao.aifridge.data.IngredientRepository
 import cat.institutmarianao.aifridge.data.RecipeRepository
 import cat.institutmarianao.aifridge.data.ItemIngredient
+import cat.institutmarianao.aifridge.data.NoEdibleIngredientsException
 import cat.institutmarianao.aifridge.databinding.ActivityFridgeBinding
 import com.google.android.material.datepicker.MaterialDatePicker
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -172,7 +173,15 @@ class FridgeActivity : AppCompatActivity() {
 
             result
                 .onSuccess { recipeText -> openRecipe(recipeText) }
-                .onFailure { showMessage(getString(R.string.error_generating_recipe, it.message.orEmpty())) }
+                .onFailure { error ->
+                    // Si no había nada comestible, se avisa con un mensaje claro (no es un error técnico)
+                    val message = if (error is NoEdibleIngredientsException) {
+                        getString(R.string.msg_no_edible_ingredients)
+                    } else {
+                        getString(R.string.error_generating_recipe, error.message.orEmpty())
+                    }
+                    showMessage(message)
+                }
         }
     }
 

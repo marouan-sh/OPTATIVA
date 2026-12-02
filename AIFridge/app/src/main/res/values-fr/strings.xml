@@ -97,6 +97,7 @@
     <!-- Mensajes (Toast) -->
     <string name="msg_add_ingredients_first">Ajoute d\'abord quelques ingrédients</string>
     <string name="msg_all_ingredients_expired">Tous tes ingrédients sont périmés. Ajoute-en des frais pour obtenir une recette.</string>
+    <string name="msg_no_edible_ingredients">Aucun de tes ingrédients n\'est comestible, donc impossible de faire une recette. Ajoute de la nourriture !</string>
     <plurals name="msg_expired_not_used">
         <item quantity="one">%d ingrédient périmé n\'a pas été utilisé dans la recette</item>
         <item quantity="many">%d ingrédients périmés n\'ont pas été utilisés dans la recette</item>

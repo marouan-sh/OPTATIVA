@@ -97,6 +97,7 @@
     <!-- Mensajes (Toast) -->
     <string name="msg_add_ingredients_first">Add some ingredients first</string>
     <string name="msg_all_ingredients_expired">All your ingredients have expired. Add fresh ones to get a recipe.</string>
+    <string name="msg_no_edible_ingredients">None of your ingredients is edible, so no recipe could be made. Add some food!</string>
     <plurals name="msg_expired_not_used">
         <item quantity="one">%d expired ingredient was not used in the recipe</item>
         <item quantity="other">%d expired ingredients were not used in the recipe</item>

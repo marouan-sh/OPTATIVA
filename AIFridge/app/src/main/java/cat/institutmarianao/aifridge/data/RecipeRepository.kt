@@ -7,6 +7,9 @@ import com.google.firebase.ai.type.GenerativeBackend
 import com.google.firebase.ai.type.RequestOptions
 import kotlin.coroutines.cancellation.CancellationException
 
+/** Error que se devuelve cuando ninguno de los ingredientes es comestible (por ejemplo, un móvil). */
+class NoEdibleIngredientsException : Exception("No edible ingredients")
+
 /**
  * Única clase que habla con la IA de Firebase (Firebase AI Logic · Gemini Developer API).
  */
@@ -33,10 +36,11 @@ class RecipeRepository {
             val response = model.generateContent(buildPrompt(ingredients, language))
             val text = response.text
             Log.d(TAG, "Recipe received (${text?.length ?: 0} characters)")
-            if (text.isNullOrBlank()) {
-                Result.failure(Exception("The AI returned an empty recipe"))
-            } else {
-                Result.success(text)
+            when {
+                text.isNullOrBlank() -> Result.failure(Exception("The AI returned an empty recipe"))
+                // La IA responde NO_FOOD cuando no hay nada comestible (ver buildPrompt)
+                text.contains(NO_FOOD_ANSWER) -> Result.failure(NoEdibleIngredientsException())
+                else -> Result.success(text)
             }
         } catch (e: CancellationException) {
             throw e // se ha cerrado la pantalla: no es un error, se deja cancelar
@@ -52,6 +56,7 @@ class RecipeRepository {
      * Se añaden:
      * - una regla de idioma, para que TODO salga en el idioma de la app (sin mezclar idiomas);
      * - reglas para que la receta sea corta (cuanto menos texto escribe la IA, antes responde);
+     * - que ignore lo que no es comida, y que responda NO_FOOD si no hay nada comestible;
      * - una estructura fija con título grande, datos, secciones y emojis, para que se vea organizada.
      */
     private fun buildPrompt(ingredients: List<ItemIngredient>, language: String): String {
@@ -73,6 +78,10 @@ class RecipeRepository {
             |- Keep it short: at most 6 instruction steps, one or two sentences each.
             |- Reply only with the recipe, without any introduction or final comments.
             |- Use emojis exactly where the structure shows them, and no others.
+            |- Ignore anything that is not an edible food ingredient (objects, devices, etc.)
+            |  and never write joke or non-food recipes.
+            |- If none of the ingredients is edible, reply ONLY with the word $NO_FOOD_ANSWER
+            |  (exactly like that, without translating it) and nothing else.
             |
             |Format the response in Markdown with EXACTLY this structure
             |(the text in brackets explains what to write; the section titles must be in $language):
@@ -101,5 +110,8 @@ class RecipeRepository {
         // Flash-Lite: modelo ligero y rápido, suficiente para una receta sencilla
         private const val MODEL_NAME = "gemini-3.5-flash-lite"
         private const val TIMEOUT_MILLIS = 90_000L
+
+        /** Respuesta fija que pide el prompt cuando no hay ningún ingrediente comestible. */
+        private const val NO_FOOD_ANSWER = "NO_FOOD"
     }
 }
