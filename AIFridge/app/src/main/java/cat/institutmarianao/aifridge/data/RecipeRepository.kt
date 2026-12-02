@@ -49,8 +49,10 @@ class RecipeRepository {
     /**
      * El prompt del enunciado, con una línea por ingrediente: "- 12 units Eggs".
      *
-     * Se añaden unas reglas para que la receta sea corta y concreta: cuanto menos texto
-     * escribe la IA, antes responde.
+     * Se añaden:
+     * - una regla de idioma, para que TODO salga en el idioma de la app (sin mezclar idiomas);
+     * - reglas para que la receta sea corta (cuanto menos texto escribe la IA, antes responde);
+     * - una estructura fija con título grande, datos, secciones y emojis, para que se vea organizada.
      */
     private fun buildPrompt(ingredients: List<ItemIngredient>, language: String): String {
         val ingredientList = ingredients.joinToString("\n") { ingredient ->
@@ -58,19 +60,39 @@ class RecipeRepository {
                 .joinToString(" ")
         }
         return """
+            |IMPORTANT: Write the ENTIRE answer in $language only. Translate everything into $language:
+            |the recipe name, the section titles and the ingredient names (the ingredients below
+            |may be written in another language). Do not mix languages.
+            |
             |Suggest a simple recipe I can make with the following ingredients:
             |$ingredientList
+            |
             |Rules:
             |- Use only these ingredients plus basic pantry staples (salt, pepper, oil, water).
             |- You don't need to use every ingredient: choose the ones that go well together.
             |- Keep it short: at most 6 instruction steps, one or two sentences each.
             |- Reply only with the recipe, without any introduction or final comments.
-            |- Write the whole recipe in $language.
-            |Please format the response using simple Markdown:
-            |- Use a main heading for the recipe **Title**.
-            |- Use subheadings like **Ingredients** and **Instructions** in bold.
-            |- Use bullet points for the ingredients list.
-            |- You can make key preparation steps **bold** as well.
+            |- Use emojis exactly where the structure shows them, and no others.
+            |
+            |Format the response in Markdown with EXACTLY this structure
+            |(the text in brackets explains what to write; the section titles must be in $language):
+            |
+            |# (One emoji that matches the dish) (Recipe name, in $language)
+            |
+            |*(One sentence describing the dish.)*
+            |
+            |⏱️ **(Time):** (total minutes) · 👥 **(Servings):** (number) · 📊 **(Difficulty):** (easy, medium or hard)
+            |
+            |---
+            |
+            |## 🛒 (Ingredients)
+            |- (One food emoji that matches the ingredient) **(quantity and unit)** (ingredient)
+            |
+            |## 👨‍🍳 (Instructions)
+            |1. **(Short action):** (what to do)
+            |
+            |## 💡 (Tip)
+            |(One short practical tip.)
         """.trimMargin()
     }
 
